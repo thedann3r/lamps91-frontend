@@ -1,9 +1,10 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { AuthProvider, useAuth } from "./authorization/AuthContext";
-import { ForgotPasswordPage, LoginPage, ResetPasswordPage } from "./authorization/AuthScreen";
+import { ForgotPasswordPage, LoginPage, ResetPasswordPage, SignupPage } from "./authorization/AuthScreen";
 import MainLayout from "./MainLayout";
 import Dashboard from "./dashboard/Dashboard";
 import ResourcePage from "./modules/ResourcePage";
+import ProductsPage from "./modules/ProductsPage";
 import OverviewPage from "./modules/OverviewPage";
 import { navigation } from "./navigation";
 
@@ -15,6 +16,7 @@ function ProtectedLayout() {
 function RolePage({ item }) {
   const { user } = useAuth();
   if (!item.roles.includes(user?.role)) return <Navigate to="/" replace />;
+  if (item.path === "/products") return <ProductsPage />;
   if (item.path === "/reports") return <OverviewPage key="reports" type="reports" />;
   if (item.path === "/settings") return <OverviewPage key="settings" type="settings" />;
   return <ResourcePage key={item.path} item={item} />;
@@ -24,6 +26,7 @@ export default function App() {
   return <BrowserRouter><AuthProvider>
     <Routes>
       <Route path="/login" element={<LoginPage />} />
+      <Route path="/signup" element={<SignupPage />} />
       <Route path="/forgot-password" element={<ForgotPasswordPage />} />
       <Route path="/reset-password" element={<ResetPasswordPage />} />
       <Route element={<ProtectedLayout />}>

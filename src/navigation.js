@@ -23,7 +23,7 @@ export const navigation = [
   { label: "Suppliers", path: "/suppliers", endpoint: "/suppliers", icon: Truck, roles: store, group: "Procurement" },
   { label: "Purchase orders", path: "/purchaseorders", endpoint: "/purchaseorders", icon: ClipboardList, roles: store, group: "Procurement" },
   { label: "Stock transactions", path: "/stocktransactions", endpoint: "/stocktransactions", icon: Warehouse, roles: store, group: "Procurement" },
-  { label: "Requisitions", path: "/requisitions", endpoint: "/requisitions", icon: ClipboardList, roles: ["admin", "engineer", "store_manager"], group: "Procurement" },
+  { label: "Requisitions", path: "/requisitions", endpoint: "/requisitions", icon: ClipboardList, roles: store, group: "Procurement" },
   { label: "Projects", path: "/projects", endpoint: "/projects", icon: FolderKanban, roles: ["admin", "engineer"], group: "Operations" },
   { label: "Reports", path: "/reports", icon: BarChart3, roles: finance, group: "Administration" },
   { label: "Users", path: "/users", endpoint: "/users", icon: Wrench, roles: ["admin"], group: "Administration" },

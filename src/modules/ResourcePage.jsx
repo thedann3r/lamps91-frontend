@@ -4,24 +4,28 @@ import { useApi } from "../useApi";
 
 const columns = {
   "/customers": ["customer_name", "contact_person", "phone", "email", "customer_type"],
-  "/quotations": ["quote_number", "customer_name", "project_name", "grand_total", "status"],
-  "/salesorders": ["order_number", "customer_name", "order_date", "total_amount", "status"],
-  "/client-lpos": ["lpo_number", "customer_name", "quotation_id", "status"],
-  "/invoices": ["invoice_number", "customer_name", "invoice_date", "invoice_total", "balance_due", "status"],
-  "/receipts": ["receipt_number", "customer_name", "payment_method", "amount_received", "receipt_date"],
+  "/quotations": ["quote_number", "customer.customer_name", "project_name", "grand_total", "status"],
+  "/salesorders": ["so_number", "customer.customer_name", "so_date", "total_amount", "status"],
+  "/client-lpos": ["lpo_number", "customer.customer_name", "quotation_id", "status"],
+  "/invoices": ["invoice_number", "customer.customer_name", "invoice_date", "invoice_total", "balance_due", "status"],
+  "/receipts": ["receipt_number", "customer.customer_name", "payment_method", "amount_received", "receipt_date"],
   "/supplier-invoices": ["invoice_number", "supplier_name", "invoice_date", "invoice_total", "balance_due", "status"],
   "/supplier-payments": ["payment_number", "supplier_id", "payment_date", "amount_paid", "payment_method"],
   "/products": ["item_code", "product_name", "category", "selling_price", "current_stock", "vat_status"],
   "/suppliers": ["supplier_name", "contact_person", "phone", "email", "is_active"],
-  "/purchaseorders": ["po_number", "supplier_name", "po_date", "total_amount", "status"],
+  "/purchaseorders": ["po_number", "supplier.supplier_name", "po_date", "total_amount", "status"],
   "/stocktransactions": ["transaction_type", "product_name", "quantity_change", "reference_number", "created_at"],
   "/requisitions": ["requisition_number", "requested_by_name", "status", "created_at"],
-  "/projects": ["project_name", "customer_name", "status", "start_date", "end_date"],
+  "/projects": ["project_name", "customer.customer_name", "status", "start_date", "end_date"],
   "/users": ["name", "email", "phone", "role", "is_active"],
 };
 
 export function formatLabel(key) {
-  return key.replace(/_/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
+  return key.split(".").at(-1).replace(/_/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
+}
+
+function fieldValue(row, field) {
+  return field.split(".").reduce((value, key) => value?.[key], row);
 }
 
 function display(value) {
@@ -37,7 +41,7 @@ export default function ResourcePage({ item }) {
   const rows = Array.isArray(data) ? data : [];
   const fields = columns[item.endpoint] || ["id", "status"];
   const shown = useMemo(() => rows.filter((row) =>
-    fields.some((field) => display(row[field]).toLowerCase().includes(query.toLowerCase().trim()))
+    fields.some((field) => display(fieldValue(row, field)).toLowerCase().includes(query.toLowerCase().trim()))
   ), [rows, fields, query]);
   return (
     <div className="page-stack">
@@ -57,7 +61,7 @@ export default function ResourcePage({ item }) {
         {!loading && !error && (shown.length ? <div className="table-scroll"><table>
           <thead><tr>{fields.map((field) => <th key={field}>{formatLabel(field)}</th>)}</tr></thead>
           <tbody>{shown.map((row, index) => <tr key={row.id ?? index}>
-            {fields.map((field) => <td key={field}>{display(row[field])}</td>)}
+            {fields.map((field) => <td key={field}>{display(fieldValue(row, field))}</td>)}
           </tr>)}</tbody>
         </table></div> : <div className="state-message">No matching records.</div>)}
       </section>

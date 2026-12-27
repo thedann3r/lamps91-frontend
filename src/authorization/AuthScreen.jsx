@@ -74,7 +74,66 @@ export function LoginPage() {
         <Link className="form-link" to="/forgot-password">Forgot password?</Link>
         {error && <div className="notice error" role="alert">{error}</div>}
         <button className="primary-button" disabled={loading}>{loading ? "Signing in…" : "Sign in"} <ArrowRight size={18} /></button>
+        <p className="muted">Need an account? <Link to="/signup">Create an account</Link></p>
       </form>
+    </AuthFrame>
+  );
+}
+
+export function SignupPage() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirm, setConfirm] = useState("");
+  const [error, setError] = useState("");
+  const [created, setCreated] = useState(false);
+  const [welcomeSent, setWelcomeSent] = useState(false);
+  const [loading, setLoading] = useState(false);
+
+  async function submit(event) {
+    event.preventDefault();
+    setError("");
+    if (password !== confirm) { setError("Passwords do not match."); return; }
+    setLoading(true);
+    try {
+      const data = await api("/register", {
+        method: "POST",
+        auth: false,
+        body: { name: name.trim(), email: email.trim(), phone: phone.trim(), password },
+      });
+      setWelcomeSent(data.welcome_email_sent === true);
+      setCreated(true);
+      setPassword(""); setConfirm("");
+    } catch (err) {
+      setError(err.message || "Unable to create the account.");
+    } finally { setLoading(false); }
+  }
+
+  return (
+    <AuthFrame>
+      <Link className="back-link" to="/login"><ArrowLeft size={16} /> Back to sign in</Link>
+      <h2>Create an account</h2>
+      <p className="muted">Register a LAMPS91 account with your email and phone number.</p>
+      {created ? <div className="auth-form">
+        <div className="notice success" role="status">Account created successfully.</div>
+        {!welcomeSent && <div className="notice error">Your account was created, but the welcome email could not be confirmed.</div>}
+        <Link className="primary-button" to="/login">Sign in <ArrowRight size={18} /></Link>
+      </div> : <form className="auth-form" onSubmit={submit}>
+        <label className="field"><span>Full name</span>
+          <input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" required />
+        </label>
+        <label className="field"><span>Email address</span>
+          <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" required />
+        </label>
+        <label className="field"><span>Phone number</span>
+          <input type="tel" placeholder="0712345678" value={phone} onChange={(e) => setPhone(e.target.value)} autoComplete="tel" required />
+        </label>
+        <PasswordField label="Password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" />
+        <PasswordField label="Confirm password" value={confirm} onChange={(e) => setConfirm(e.target.value)} autoComplete="new-password" />
+        {error && <div className="notice error" role="alert">{error}</div>}
+        <button className="primary-button" disabled={loading}>{loading ? "Creating account…" : "Create account"} <ArrowRight size={18} /></button>
+      </form>}
     </AuthFrame>
   );
 }
