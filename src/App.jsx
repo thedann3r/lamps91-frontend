@@ -6,6 +6,8 @@ import Dashboard from "./dashboard/Dashboard";
 import ResourcePage from "./modules/ResourcePage";
 import ProductsPage from "./modules/ProductsPage";
 import OverviewPage from "./modules/OverviewPage";
+import CustomersPage from "./modules/CustomersPage";
+import UsersPage from "./modules/UsersPage";
 import { navigation } from "./navigation";
 
 function ProtectedLayout() {
@@ -19,6 +21,8 @@ function RolePage({ item }) {
   if (item.path === "/products") return <ProductsPage />;
   if (item.path === "/reports") return <OverviewPage key="reports" type="reports" />;
   if (item.path === "/settings") return <OverviewPage key="settings" type="settings" />;
+  if (item.path === "/users") return <UsersPage />;
+  if (item.path === "/customers") return <CustomersPage />;
   return <ResourcePage key={item.path} item={item} />;
 }
 

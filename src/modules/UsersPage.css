@@ -1,0 +1,17 @@
+.user-dialog { width: min(640px, calc(100% - 28px)); max-height: calc(100vh - 32px); overflow: auto; border: 1px solid var(--border); border-radius: 16px; padding: 24px; color: var(--ink); background: white; box-shadow: 0 16px 60px #10283f33; }
+.user-dialog::backdrop { background: #0b203388; }
+.user-dialog-heading, .user-dialog-actions, .user-row-actions { display: flex; align-items: center; gap: 10px; }
+.user-dialog-heading { justify-content: space-between; margin-bottom: 18px; }
+.user-dialog-close { border: 0; background: transparent; color: var(--muted); display: grid; place-items: center; padding: 6px; }
+.user-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.user-form-grid select { width: 100%; padding: 12px; border: 1px solid #cad8df; border-radius: 10px; color: var(--ink); background: white; font: inherit; }
+.user-form-note { grid-column: 1 / -1; font-size: .85rem; }
+.user-checkbox { display: flex; align-items: center; gap: 8px; font-size: .9rem; }
+.user-dialog-actions { justify-content: flex-end; margin-top: 20px; }
+.user-dialog .notice { margin-top: 14px; }
+.user-danger-button { background: #b9362b; color: white; border: 0; padding: 11px 16px; border-radius: 10px; font-weight: 650; }
+.user-delete { color: #a13229; }
+.user-row-actions .secondary-button { padding: 7px 10px; font-size: .8rem; }
+@media (max-width: 520px) {
+  .user-form-grid { grid-template-columns: 1fr; }
+}
