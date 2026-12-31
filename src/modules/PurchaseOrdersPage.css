@@ -1,0 +1,11 @@
+.po-dialog { width: min(940px, calc(100% - 28px)); max-height: calc(100vh - 32px); overflow: auto; border: 1px solid var(--border); border-radius: 16px; padding: 24px; color: var(--ink); background: white; box-shadow: 0 16px 60px #10283f33; }
+.po-dialog::backdrop { background: #0b203388; }
+.po-heading, .po-actions { display: flex; align-items: center; gap: 10px; }
+.po-heading { justify-content: space-between; margin-bottom: 18px; }
+.po-close { border: 0; background: transparent; color: var(--muted); display: grid; place-items: center; padding: 6px; }
+.po-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.po-line { display: grid; grid-template-columns: 1.2fr 1.2fr .7fr .8fr auto; align-items: end; gap: 10px; margin-bottom: 12px; }
+.po-dialog select { width: 100%; padding: 12px; border: 1px solid #cad8df; border-radius: 10px; color: var(--ink); background: white; font: inherit; }
+.po-actions { justify-content: flex-end; margin-top: 20px; }
+.po-dialog .notice { margin-top: 14px; }
+@media (max-width: 700px) { .po-grid, .po-line { grid-template-columns: 1fr; } }
