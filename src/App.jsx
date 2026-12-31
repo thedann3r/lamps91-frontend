@@ -7,6 +7,7 @@ import ResourcePage from "./modules/ResourcePage";
 import ProductsPage from "./modules/ProductsPage";
 import OverviewPage from "./modules/OverviewPage";
 import CustomersPage from "./modules/CustomersPage";
+import SuppliersPage from "./modules/SuppliersPage";
 import UsersPage from "./modules/UsersPage";
 import { navigation } from "./navigation";
 
@@ -23,6 +24,7 @@ function RolePage({ item }) {
   if (item.path === "/settings") return <OverviewPage key="settings" type="settings" />;
   if (item.path === "/users") return <UsersPage />;
   if (item.path === "/customers") return <CustomersPage />;
+  if (item.path === "/suppliers") return <SuppliersPage />;
   return <ResourcePage key={item.path} item={item} />;
 }
 

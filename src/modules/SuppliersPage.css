@@ -1,0 +1,12 @@
+.supplier-dialog { width: min(660px, calc(100% - 28px)); max-height: calc(100vh - 32px); overflow: auto; border: 1px solid var(--border); border-radius: 16px; padding: 24px; color: var(--ink); background: white; box-shadow: 0 16px 60px #10283f33; }
+.supplier-dialog::backdrop { background: #0b203388; }
+.supplier-heading, .supplier-actions { display: flex; align-items: center; gap: 10px; }
+.supplier-heading { justify-content: space-between; margin-bottom: 18px; }
+.supplier-close { border: 0; background: transparent; color: var(--muted); display: grid; place-items: center; padding: 6px; }
+.supplier-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.supplier-details dt { color: var(--muted); font-size: .85rem; }
+.supplier-details dd { margin: 4px 0 0; overflow-wrap: anywhere; }
+.supplier-active { display: flex; align-items: center; gap: 8px; margin-top: 16px; }
+.supplier-actions { justify-content: flex-end; margin-top: 20px; }
+.supplier-dialog .notice { margin-top: 14px; }
+@media (max-width: 520px) { .supplier-grid { grid-template-columns: 1fr; } }
