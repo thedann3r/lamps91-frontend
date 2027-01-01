@@ -9,6 +9,7 @@ import OverviewPage from "./modules/OverviewPage";
 import CustomersPage from "./modules/CustomersPage";
 import SuppliersPage from "./modules/SuppliersPage";
 import PurchaseOrdersPage from "./modules/PurchaseOrdersPage";
+import StockTransactionsPage from "./modules/StockTransactionsPage";
 import UsersPage from "./modules/UsersPage";
 import { navigation } from "./navigation";
 
@@ -27,6 +28,7 @@ function RolePage({ item }) {
   if (item.path === "/customers") return <CustomersPage />;
   if (item.path === "/suppliers") return <SuppliersPage />;
   if (item.path === "/purchaseorders") return <PurchaseOrdersPage />;
+  if (item.path === "/stocktransactions") return <StockTransactionsPage />;
   return <ResourcePage key={item.path} item={item} />;
 }
 

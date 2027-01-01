@@ -1,0 +1,12 @@
+.stock-dialog { width: min(660px, calc(100% - 28px)); max-height: calc(100vh - 32px); overflow: auto; border: 1px solid var(--border); border-radius: 16px; padding: 24px; color: var(--ink); background: white; box-shadow: 0 16px 60px #10283f33; }
+.stock-dialog::backdrop { background: #0b203388; }
+.stock-heading, .stock-actions { display: flex; align-items: center; gap: 10px; }
+.stock-heading { justify-content: space-between; margin-bottom: 18px; }
+.stock-close { border: 0; background: transparent; color: var(--muted); display: grid; place-items: center; padding: 6px; }
+.stock-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.stock-dialog select { width: 100%; padding: 12px; border: 1px solid #cad8df; border-radius: 10px; color: var(--ink); background: white; font: inherit; }
+.stock-details dt { color: var(--muted); font-size: .85rem; }
+.stock-details dd { margin: 4px 0 0; overflow-wrap: anywhere; }
+.stock-actions { justify-content: flex-end; margin-top: 20px; }
+.stock-dialog .notice { margin-top: 14px; }
+@media (max-width: 520px) { .stock-grid { grid-template-columns: 1fr; } }
