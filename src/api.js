@@ -32,7 +32,7 @@ async function readResponse(response) {
   return data;
 }
 
-export async function api(path, { method = "GET", body, auth = true, retry = true } = {}) {
+export async function api(path, { method = "GET", body, auth = true, retry = true, responseType = "json" } = {}) {
   const stored = session.read();
   const headers = {};
   if (body !== undefined) headers["Content-Type"] = "application/json";
@@ -50,12 +50,13 @@ export async function api(path, { method = "GET", body, auth = true, retry = tru
     if (refreshed.ok) {
       const data = await refreshed.json();
       session.save({ ...stored, access_token: data.access_token });
-      return api(path, { method, body, auth, retry: false });
+      return api(path, { method, body, auth, retry: false, responseType });
     }
   }
   if (response.status === 401 && auth) {
     session.clear();
     window.dispatchEvent(new Event("lamps91:session-expired"));
   }
+  if (response.ok && responseType === "blob") return response.blob();
   return readResponse(response);
 }
